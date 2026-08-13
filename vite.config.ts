@@ -4,12 +4,10 @@ import mdx from "@mdx-js/rollup";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
-// Repository name (for a project-level GitHub Pages site, base must match the repo name).
-// If deploying to the org's root site at ai-builders-iran.github.io, set this to "/".
-const REPO_NAME = "AI-Builders-Iran.github.io"
-
+// This repo is AI-Builders-Iran.github.io — a root-level org Pages site,
+// so assets must be served from "/", not a project subpath.
 export default defineConfig({
-  base: `/${REPO_NAME}/`,
+  base: "/",
   plugins: [
     {
       enforce: "pre",
