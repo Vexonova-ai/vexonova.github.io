@@ -7,7 +7,7 @@ import rehypeKatex from "rehype-katex";
 // This repo is AI-Builders-Iran.github.io — a root-level org Pages site,
 // so assets must be served from "/", not a project subpath.
 export default defineConfig({
-  base: "/",
+  base: "/AI-Builders-Iran.github.io/",
   plugins: [
     {
       enforce: "pre",
