@@ -1,8 +1,5 @@
 // All copy below is taken directly from the AI Builders README
-// (github.com/AI-Builders-Iran). Nothing here is invented —
-// no fabricated project list or member names, since the README
-// does not list individual repos or members by name (it links out
-// to a separate TEAM.md instead, referenced below).
+// (github.com/AI-Builders-Iran) and TEAM.md. Nothing here is invented.
 
 export const org = {
   name: "AI Builders",
@@ -155,3 +152,73 @@ export const stats: Stat[] = [
   { label: "Forks", value: "Expanding" },
   { label: "Active Projects", value: "Multiple AI Domains" },
 ];
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  github: string;
+  bio?: string;
+}
+
+const ghAvatar = (username: string) => `https://github.com/${username}.png?size=200`;
+
+export const leadership: TeamMember[] = [
+  {
+    name: "Hossein Heydari",
+    role: "GitHub Organization Administrator — Technical Lead • GitHub Operations Lead",
+    github: "HosseinHeydari2004",
+    bio: "Works closely with the Organization Founder & CTO, leading GitHub operations, technical coordination, repository management, and cross-team collaboration.",
+  },
+  {
+    name: "Amir Mohammad Hatamzadeh",
+    role: "Organization Founder — Founder • Chief Technology Officer (CTO) • Head of Engineering",
+    github: "hatamzadeh86",
+    bio: "Leads the organization's vision, technical strategy, engineering teams, and open-source initiatives.",
+  },
+];
+
+export const advisoryAndOps: TeamMember[] = [
+  {
+    name: "Farid Jafari",
+    role: "Strategic & Technical Advisor",
+    github: "faridjb",
+    bio: "Provides strategic guidance, technical expertise, and advisory support to the organization and its leadership team. Contributes to technical decision-making, long-term planning, and the development of engineering and AI initiatives.",
+  },
+  {
+    name: "Eyna Shabani",
+    role: "Executive Coordinator & Community Manager",
+    github: "Eyna-A",
+    bio: "Strategic Coordination • Executive Support • Organization Operations • Issue & Pull Request Management • Discussions • Contributor Support • Repository Maintenance. Works closely with the Organization Administrator and maintains active coordination with the Founder and Team Lead.",
+  },
+  {
+    name: "Mahsa Shadi",
+    role: "Director of Strategic Partnerships",
+    github: "Mahsa-Shadi",
+    bio: "Leads strategic collaborations, partnership negotiations, and external relations with companies, organizations, universities, and open-source communities.",
+  },
+];
+
+// Note: Mahsa Shadi appears in both the "Strategic Partnerships" role and the
+// Core Team list in TEAM.md. She's shown once above under her named role to
+// avoid duplicating the same person twice on the page.
+export const coreTeam: TeamMember[] = [
+  { name: "Ahmad JeddiZahed", role: "Core Member", github: "AhmadJeddi" },
+  { name: "Alireza Taherkho", role: "Core Member", github: "Alireza-Taherkho" },
+  { name: "Ali Sattari", role: "Core Member", github: "AliSattari1" },
+  { name: "Camelia", role: "Core Member", github: "cmliaa" },
+  { name: "Erfan Jenab", role: "Core Member", github: "Erfanjenab" },
+  { name: "Farshad Zargari", role: "Core Member", github: "farshadz1997" },
+  { name: "Maral Farahmandfar", role: "Core Member", github: "MaralFarahmandfar" },
+  { name: "Mohadese Mohamadiha", role: "Core Member", github: "Mohii722" },
+  { name: "Negin", role: "Core Member", github: "negin20000" },
+  { name: "Nelisa Zarenejad", role: "Core Member", github: "Nellshere" },
+  { name: "Sanay & Sonay Hajirezaei", role: "Core Member", github: "Mhajirezaei" },
+  { name: "Seyede Reyhane Khorashadizade", role: "Core Member", github: "Seyede-Reyhane-Khorashadizade" },
+  { name: "Faribanass", role: "Core Member", github: "faribanass" },
+  { name: "Fateme Amlahi", role: "Core Member", github: "FatemeAmlahi" },
+  { name: "Fatemeh", role: "Core Member", github: "SabzkariFatemeh" },
+  { name: "Mohammdz1997", role: "Core Member", github: "mohammdz1997" },
+  { name: "Nastaranyavari", role: "Core Member", github: "Nastaranyavari" },
+];
+
+export const teamAvatar = ghAvatar;

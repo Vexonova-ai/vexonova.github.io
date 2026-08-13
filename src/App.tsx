@@ -6,7 +6,7 @@ import TechStack from "./components/TechStack";
 import Workflow from "./components/Workflow";
 import GetInvolved from "./components/GetInvolved";
 import Stats from "./components/Stats";
-import TeamCta from "./components/TeamCta";
+import Team from "./components/Team";
 import Footer from "./components/Footer";
 import Note from "./content/Note.mdx";
 
@@ -34,7 +34,7 @@ export default function App() {
 
       <GetInvolved />
       <Stats />
-      <TeamCta />
+      <Team />
       <Footer />
     </>
   );
