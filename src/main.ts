@@ -1,4 +1,6 @@
 import "./styles/global.css";
+import "./styles/immersive.css";
+import { enhanceMotion } from "./visuals/motion";
 
 if (import.meta.env.DEV) {
   void import("./dev").then(({ mount }) => {
@@ -30,34 +32,11 @@ function enhancePage() {
     }
   });
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const steps = document.querySelector(".roadmap-steps");
-  if (steps && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      if (!reduced.matches) steps.setAttribute("data-traced", "");
-      observer.disconnect();
-    }, { threshold: 0.4 });
-    observer.observe(steps);
+  for (const avatar of document.querySelectorAll<HTMLImageElement>("[data-avatar]")) {
+    const showInitials = () => { avatar.hidden = true; };
+    avatar.addEventListener("error", showInitials, { once: true });
+    if (avatar.complete && !avatar.naturalWidth) showInitials();
   }
 
-  const hero = document.querySelector<HTMLElement>(".hero");
-  const media = hero?.querySelector<HTMLElement>(".hero-media");
-  if (!hero || !media || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-  let frame = 0;
-  hero.addEventListener("pointermove", event => {
-    if (reduced.matches) return;
-    window.cancelAnimationFrame(frame);
-    frame = window.requestAnimationFrame(() => {
-      const bounds = hero.getBoundingClientRect();
-      media.style.setProperty("--pan-x", `${(event.clientX - bounds.left - bounds.width / 2) / 73}px`);
-      media.style.setProperty("--pan-y", `${(event.clientY - bounds.top - bounds.height / 2) / 52}px`);
-    });
-  });
-  hero.addEventListener("pointerleave", () => {
-    window.cancelAnimationFrame(frame);
-    media.style.removeProperty("--pan-x");
-    media.style.removeProperty("--pan-y");
-  });
+  enhanceMotion();
 }

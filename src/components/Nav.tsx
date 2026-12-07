@@ -23,6 +23,7 @@ export default function Nav() {
           <nav aria-label="Main"><NavLinks /><a href={github}>GitHub <Icon name="external" /></a></nav>
         </details>
       </div>
+      <div className="reading-progress" aria-hidden="true" />
     </header>
   );
 }

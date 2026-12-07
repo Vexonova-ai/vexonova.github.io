@@ -32,3 +32,11 @@ The workflow reads `PAGES_BASE_PATH` and `PAGES_URL` from the Pages configuratio
 PAGES_BASE_PATH=/vexonova.github.io PAGES_URL=https://vexonova-ai.github.io/vexonova.github.io npm run build
 PAGES_BASE_PATH=/vexonova.github.io npm run preview
 ```
+
+## Motion and team assets
+
+The static WebP hero is rendered first. On eligible desktops, an isolated Three.js module draws a procedural articulated arm and an instanced neural network. The hero limits device pixel ratio, pauses offscreen and in hidden tabs, and falls back to the WebP if WebGL2 is unavailable or the context is lost. The motion control pauses the live scene and decorative CSS effects. The main React page remains prerendered.
+
+Project and research diagrams are labeled as concepts. The roadmap and workflow use native disclosures that remain available without JavaScript.
+
+The roster in `src/data/team.ts` follows the official [team directory](https://github.com/Vexonova-ai/.github/blob/main/TEAM.md). The local WebPs in `public/team/` are resized from the members' public GitHub avatars at `https://github.com/<handle>.png?size=400`. Replace the corresponding WebP when an official avatar changes. The shared Sanay and Sonay entry uses the single profile listed in the directory.
