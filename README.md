@@ -1,53 +1,34 @@
-# AI Builders — Website
+# VEXONOVA website
 
-A startup-style landing page for the [AI Builders](https://github.com/AI-Builders-Iran) GitHub organization, built with **TypeScript + React (Vite)**, **CSS**, **MDX**, and **TeX** (via KaTeX).
+The public site for [VEXONOVA](https://github.com/Vexonova-ai), an open engineering team working on practical AI systems.
 
-> All copy on this site is taken directly from the team's actual README (github.com/AI-Builders-Iran) — About, Vision, Mission, domains, tech stack, the 12-stage engineering workflow, culture, contribution guide, community stats, and real contact links (GitHub, LinkedIn, Telegram, email). The README does not list individual repositories or member names — it links out to a separate `TEAM.md` — so this site links to that page rather than inventing a project list or team roster.
+## Develop locally
 
-## Run locally
+Use Node.js 22 and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-## Deploy to GitHub Pages (automated with GitHub Actions)
+React and TypeScript describe the page. Vite builds its styles and small interaction script. The production build renders the complete page into `dist/index.html` so text, links, the mobile menu and the engineering note work without JavaScript. The note uses MDX and KaTeX-generated MathML.
 
-1. Create a new repository, e.g. `ai-builders-iran-site`, and push this project to it:
+## Update content
 
-   ```bash
-   git init
-   git add .
-   git commit -m "init site"
-   git branch -M main
-   git remote add origin https://github.com/AI-Builders-Iran/ai-builders-iran-site.git
-   git push -u origin main
-   ```
+Project summaries, technology tags, status labels and organization links live in `src/data/content.ts`. Status labels follow the organization profile or, where the profile does not list a project, its repository README. Recheck both sources before updating an entry. Each project repository defines its own license.
 
-2. In `vite.config.ts`, set `REPO_NAME` to match the repository name exactly (currently `ai-builders-iran-site`). If you instead want the site at the org's root domain `ai-builders-iran.github.io`, name the repo exactly that and set `base` to `"/"`.
+The team section uses public names and roles shared by the organization profile and team directory. The directory is linked for the full roster. The hero uses original generated artwork of a robotics concept. Smaller and larger WebP variants are in `public/`.
 
-3. In the repo, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+## Deploy
 
-4. On every push to `main`, `.github/workflows/deploy.yml` will automatically:
-   - install dependencies (`npm ci`)
-   - build the project (`npm run build`)
-   - publish the `dist` folder to GitHub Pages
+The repository is a **project** Pages site. Its current URL is [vexonova-ai.github.io/vexonova.github.io/](https://vexonova-ai.github.io/vexonova.github.io/). In **Settings → Pages**, select **GitHub Actions** as the source. A push to `main` or a manual run of **Deploy to GitHub Pages** builds and publishes `dist/`.
 
-   The site will then be live at:
-   `https://ai-builders-iran.github.io/ai-builders-iran-site/`
+The workflow reads `PAGES_BASE_PATH` and `PAGES_URL` from the Pages configuration. To reproduce the deployed path locally:
 
-## Project structure
-
+```bash
+PAGES_BASE_PATH=/vexonova.github.io PAGES_URL=https://vexonova-ai.github.io/vexonova.github.io npm run build
+PAGES_BASE_PATH=/vexonova.github.io npm run preview
 ```
-src/
-  components/     Nav, Hero, About, Domains, TechStack, Workflow,
-                   GetInvolved, Stats, TeamCta, Footer
-  content/        Note.mdx — MDX page demonstrating TeX/KaTeX rendering
-  data/           content.ts — all site copy, sourced from the README
-  styles/         global.css — design tokens and layout
-.github/workflows/deploy.yml   GitHub Pages CI/CD
-```
-
-## Updating content
-
-Everything the site displays lives in `src/data/content.ts`. If the README changes, update that file — nothing else needs touching.

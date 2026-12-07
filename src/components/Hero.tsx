@@ -1,32 +1,34 @@
-import { org, workflow } from "../data/content";
+import { github } from "../data/content";
+import { Icon } from "./Icons";
 
 export default function Hero() {
-  const previewSteps = [workflow[0], workflow[1], "…", workflow[workflow.length - 1]];
-
+  const assets = import.meta.env.BASE_URL;
   return (
-    <section className="hero">
-      <div className="container hero-grid">
-        <div>
-          <span className="eyebrow">{org.kicker}</span>
-          <h1>
-            From ideas to <span className="accent">intelligent systems.</span>
-          </h1>
-          <p className="lead">{org.about}</p>
-          <p className="quote">“{org.quote}”</p>
-          <div className="hero-actions">
-            <a className="btn btn-primary" href={org.githubUrl} target="_blank" rel="noreferrer">
-              Explore our GitHub
-            </a>
-            <a className="btn btn-ghost" href={org.teamUrl} target="_blank" rel="noreferrer">
-              Meet the team
-            </a>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-media" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcSet={assets + "robotics-concept-small.webp"} />
+          <img src={assets + "robotics-concept.webp"} alt="" width="1440" height="960" {...{ fetchpriority: "high" }} />
+        </picture>
+        <span className="hero-scan" />
+        <span className="reticle" />
+        <span className="image-label">Robotics concept</span>
+      </div>
+      <div className="frame hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow"><span /> Open-source AI engineering</p>
+          <h1 id="hero-title">Engineering<br />intelligence<span>.</span></h1>
+          <p className="hero-description">VEXONOVA builds practical AI systems, from industrial computer vision to document intelligence. Our long-term direction is robotics and autonomous systems.</p>
+          <div className="actions">
+            <a className="button primary" href="#projects">Explore our work <Icon name="arrow" /></a>
+            <a className="button secondary" href={github}>GitHub <Icon name="external" /></a>
           </div>
         </div>
-
-        <div className="pipeline-mini" aria-label="Our engineering workflow, condensed">
-          {previewSteps.map((step, i) => (
-            <div className="step" key={i}>{step}</div>
-          ))}
+      </div>
+      <div className="hero-rail">
+        <div className="frame">
+          <span>BUILD. INTELLIGENCE. IMPACT.</span>
+          <a href="#about">Discover VEXONOVA <Icon name="arrow" /></a>
         </div>
       </div>
     </section>
