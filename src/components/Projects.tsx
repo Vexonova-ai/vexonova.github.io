@@ -1,11 +1,12 @@
 import { github, projects } from "../data/content";
+import ProjectVisualization from "./ProjectVisualization";
 import { Icon } from "./Icons";
 
 export default function Projects() {
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="frame">
-        <div className="section-head split-head">
+        <div className="section-head split-head" data-reveal>
           <div>
             <p className="eyebrow"><span /> Open source</p>
             <h2 id="projects-title">Selected work<span>.</span></h2>
@@ -13,9 +14,9 @@ export default function Projects() {
           <a href={"https://github.com/orgs/Vexonova-ai/repositories"} className="text-link">All repositories <Icon name="external" /></a>
         </div>
         <div className="project-grid">
-          {projects.map(({ repo, title, state, category, icon, text, language, topics }) => (
-            <article key={repo} className="project-card">
-              <div className={`card-figure figure-${icon}`} aria-hidden="true"><i /><Icon name={icon} /></div>
+          {projects.map(({ repo, title, state, category, concept, text, language, topics }) => (
+            <article key={repo} className="project-card" data-tilt>
+              <ProjectVisualization concept={concept} />
               <div className="project-body">
                 <div className="project-meta"><span>{category}</span><span className="status" data-complete={state === "Completed"}>{state}</span></div>
                 <h3><a href={github + "/" + repo} aria-label={`${title} on GitHub`}>{title}<Icon name="external" /></a></h3>

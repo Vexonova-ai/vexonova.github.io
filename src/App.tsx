@@ -1,8 +1,10 @@
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import Projects from "./components/Projects";
+import Roadmap from "./components/Roadmap";
+import TeamSection from "./components/TeamSection";
 import { Icon, Wordmark } from "./components/Icons";
-import { contact, domains, github, profile, roadmap, team, teamDirectory, workflow } from "./data/content";
+import { contact, domains, github, profile, workflow } from "./data/content";
 import Note from "./content/Note.mdx";
 
 export default function App() {
@@ -14,7 +16,7 @@ export default function App() {
         <Hero />
         <section className="section" id="about" aria-labelledby="about-title">
           <div className="frame about">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <p className="eyebrow"><span /> About VEXONOVA</p>
               <h2 id="about-title">From ideas to<br />working systems<span>.</span></h2>
             </div>
@@ -27,7 +29,7 @@ export default function App() {
 
         <section className="section domains" id="domains" aria-labelledby="domains-title">
           <div className="frame">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <p className="eyebrow"><span /> Current engineering</p>
               <h2 id="domains-title">Engineering domains<span>.</span></h2>
             </div>
@@ -47,27 +49,23 @@ export default function App() {
 
         <Projects />
 
-        <section className="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
-          <div className="frame roadmap-inner">
-            <div>
-              <p className="eyebrow"><span /> Future research direction</p>
-              <h2 id="roadmap-title">Toward intelligent<br />machines<span>.</span></h2>
-              <p className="roadmap-intro">We’re building on our work in perception and applied AI to explore robotics, autonomous systems and intelligent physical machines over the long term.</p>
-            </div>
-            <ol className="roadmap-steps">
-              {roadmap.map(({ title, text }) => <li key={title}><div><h3>{title}</h3><p>{text}</p></div></li>)}
-            </ol>
-          </div>
-        </section>
+        <Roadmap />
 
         <section className="section" id="workflow" aria-labelledby="workflow-title">
           <div className="frame">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <p className="eyebrow"><span /> Engineering philosophy</p>
               <h2 id="workflow-title">How we work<span>.</span></h2>
             </div>
             <ol className="workflow">
-              {workflow.map(step => <li key={step}>{step}</li>)}
+              {workflow.map(({ title, text }) => (
+                <li key={title}>
+                  <details name="engineering-workflow">
+                    <summary>{title}<Icon name="plus" /></summary>
+                    <p>{text}</p>
+                  </details>
+                </li>
+              ))}
             </ol>
             <div className="workflow-links">
               <a className="text-link" href={profile + "#contributing"}>Contribution guide <Icon name="external" /></a>
@@ -79,19 +77,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section team" id="team" aria-labelledby="team-title">
-          <div className="frame">
-            <div className="section-head split-head">
-              <div><p className="eyebrow"><span /> Team</p><h2 id="team-title">Meet VEXONOVA<span>.</span></h2></div>
-              <a className="text-link" href={teamDirectory}>Full team directory <Icon name="external" /></a>
-            </div>
-            <ul className="team-list">
-              {team.map(({ name, role, handle }) => (
-                <li key={handle}><a href={`https://github.com/${handle}`}><strong>{name}</strong><span>{role}</span><Icon name="external" /></a></li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <TeamSection />
       </main>
 
       <footer id="contact">
